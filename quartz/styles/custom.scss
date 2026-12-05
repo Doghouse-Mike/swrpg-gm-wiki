@@ -53,3 +53,22 @@ article a.external::after {
   margin-left: 0.1em;
   opacity: 0.6;
 }
+
+// SWRPG GM Wiki: Phosphor CRT recoloured to a cyan phosphor, so it's easy to tell
+// apart from the green SWRPG wiki and the amber Kashyyyk wiki. The theme sets its
+// palette on `:where(body):is([saved-theme=dark] *)`; this selector outranks it.
+html[saved-theme="dark"] body {
+  --phosphor: #33e6ff;
+  --phosphor-dim: #4fbfcc;
+  --phosphor-faint: #1a4a55;
+  --phosphor-bright: #8cf2ff;
+  --phosphor-bg: #060c0f;
+  --phosphor-bg-soft: #08121a;
+  --glow-main: 0 0 1px var(--phosphor), 0 0 3px #33e6ff59, 0 0 8px #33e6ff26;
+  --glow-chrome: 0 0 1px var(--phosphor), 0 0 4px #33e6ff40;
+  --glow-button: 0 0 1px var(--phosphor), 0 0 4px #33e6ff4d;
+}
+html[saved-theme="dark"] body input[type="search"]:focus,
+html[saved-theme="dark"] body input[type="text"]:focus {
+  box-shadow: 0 0 6px #33e6ff66;
+}

@@ -41,7 +41,7 @@ configuration:
         darkgray: "#d4d4d4"
         dark: "#ebebec"
         secondary: "#7b97aa"
-        tertiary: "#84a59d"
+        tertiary: "#8cf2ff"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#b3aa0288"
   links:
@@ -103,7 +103,7 @@ plugins:
   - source: "@quartz-themes/core"
     enabled: true
     options:
-      theme: amber-cathode
+      theme: phosphor-crt
       mode: dark
       themeFonts: false
   - source: "@quartz-community/explicit-publish"

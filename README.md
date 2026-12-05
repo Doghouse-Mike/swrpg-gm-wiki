@@ -2,7 +2,8 @@
 
 The [SWRPG GM Vault](https://github.com/Doghouse-Mike/SWRPG-GM-Vault) (Star Wars RPG (FFG)
 rules and gear plus Wookieepedia planet cheatsheets and lore) published as a website with
-[Quartz](https://quartz.jzhao.xyz/), in the [Amber Cathode](https://github.com/bkindler/amber-cathode) theme.
+[Quartz](https://quartz.jzhao.xyz/), in the [Phosphor CRT](https://github.com/jaminbrazil2/phosphor-crt) theme, recoloured cyan
+(`quartz/styles/custom.scss`) to tell it apart from the green SWRPG and amber Kashyyyk sites.
 
 **Site:** https://doghouse-mike.github.io/swrpg-gm-wiki/
 
