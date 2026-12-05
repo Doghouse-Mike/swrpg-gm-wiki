@@ -4,8 +4,6 @@ name: Deploy Quartz site to GitHub Pages
 # into content/ on every build; tools/prepare.py makes the homepage and page dates.
 # Rebuilds on: a push here, a manual run, a nightly schedule, or a
 # `vault-updated` repository_dispatch from the vault repo.
-on: a push here, a manual run, a nightly
-# schedule, or a `vault-updated` repository_dispatch from the vault repo.
 on:
   push:
     branches:
