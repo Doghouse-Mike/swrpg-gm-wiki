@@ -1,39 +1,28 @@
-# Kashyyyk Wiki
+# SWRPG GM Wiki
 
-A game master's slice of the [Kashyyyk Vault](https://github.com/Doghouse-Mike/kashyyyk-vault)
-(an offline Obsidian copy of Wookieepedia) published as a website with
+The [SWRPG GM Vault](https://github.com/Doghouse-Mike/SWRPG-GM-Vault) (Star Wars RPG (FFG)
+rules and gear plus Wookieepedia planet cheatsheets and lore) published as a website with
 [Quartz](https://quartz.jzhao.xyz/), in the [Amber Cathode](https://github.com/bkindler/amber-cathode) theme.
 
-**Site:** https://doghouse-mike.github.io/kashyyyk-wiki/
+**Site:** https://doghouse-mike.github.io/swrpg-gm-wiki/
 
-Content is from [Wookieepedia](https://starwars.fandom.com/)'s contributors, licensed under
+Content is from the contributors of the [Star Wars RPG (FFG) wiki](https://star-wars-rpg-ffg.fandom.com/)
+and [Wookieepedia](https://starwars.fandom.com/), licensed under
 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The Quartz code is MIT
-(see `LICENSE.txt`). Unofficial fan project, not affiliated with Lucasfilm, Disney or Fandom.
-
-## Why only a slice
-
-The vault holds about 262,000 notes. Built with Quartz, that would be roughly 20 GB
-and 11 hours of build time, against GitHub Pages' 1 GB limit and Actions' 6-hour job
-limit, and the search index alone would be ~500 MB. So the site publishes:
-
-- the planet cheatsheets (Canon and Legends),
-- Canon planets and species,
-- the Planets and Species Bases (Planet lookup only works in Obsidian's sidebar).
-
-Every link to a note outside that slice points at the article on Wookieepedia instead.
-To publish a different slice, change `FOLDERS` and `BASES` in `tools/make-slice.py`;
-keep the built site under ~950 MB (the deploy checks).
+(see `LICENSE.txt`). Unofficial fan project, not affiliated with Lucasfilm, Disney,
+Fantasy Flight Games, Edge Studio or Fandom.
 
 ## How it works
 
-This repo holds only Quartz and its config. `.github/workflows/deploy.yml` checks out the
-vault repo, runs `tools/make-slice.py vault content` to copy the slice into `content/` and
-rewrite outside links, builds and deploys to GitHub Pages. Social preview images are
-off (they doubled the site's size). Page dates come from each note's `archived` date.
+This repo holds only Quartz and its config. `.github/workflows/deploy.yml` checks the
+vault repo out into `content/`, runs `tools/prepare.py` (homepage from `GM Vault.md`, page
+dates from each note's `archived` property, drops the Obsidian-only Planet lookup Base),
+builds and deploys to GitHub Pages. It rebuilds on a push here, a manual run, nightly at
+04:17 UTC, or a `vault-updated` `repository_dispatch` from the vault repo.
 
-The site rebuilds when something is pushed to this repo (branch `v5`), when the workflow
-is run by hand, every night at 04:17 UTC, or on a `vault-updated` `repository_dispatch`
-from the vault repo.
+The site is ~840 MB, close to GitHub Pages' 1 GB limit; the deploy fails above 950 MB.
+Social preview images and the inline external-link icons are off to keep it under.
+External links open in a new tab.
 
 ## Differences from upstream Quartz (keep these on upgrade)
 
@@ -47,10 +36,10 @@ Upgrade with `npx quartz upgrade` (pulls upstream `v5`), then re-check both patc
 ## Building locally
 
 ```bash
-git clone --depth 1 https://github.com/Doghouse-Mike/kashyyyk-vault vault
-python3 tools/make-slice.py vault content
+git clone --depth 1 https://github.com/Doghouse-Mike/SWRPG-GM-Vault content
+python3 tools/prepare.py content
 npm ci && npx quartz plugin install
 npx quartz build --serve     # http://localhost:8080
 ```
 
-A full build of the ~11,400 notes takes about 4 minutes.
+A full build of the ~15,000 notes takes about 8 minutes.

@@ -1,13 +1,13 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Kashyyyk Vault
+  pageTitle: SWRPG GM Vault
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
   prefetch: viewport
   analytics: null
   locale: en-GB
-  baseUrl: doghouse-mike.github.io/kashyyyk-wiki
+  baseUrl: doghouse-mike.github.io/swrpg-gm-wiki
   ignorePatterns:
     - private
     - templates
